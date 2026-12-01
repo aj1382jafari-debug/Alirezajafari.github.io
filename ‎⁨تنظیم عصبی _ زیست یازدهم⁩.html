@@ -1,0 +1,486 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تنظیم عصبی | زیست یازدهم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+/* layout: hero with live action-potential trace, sticky section nav, one reading column with figures */
+/* single dark look: fluorescence microscopy of neurons */
+:root{
+  --bg:#060a19; --surface:#111936; --fg:#eaf0ff; --muted:#abb7da; --line:#2b3768;
+  --accent:#5ee3ff; --soft:#1a2452; --signal:#ffb454; --myelin:#ffd76a; --teal:#50eeb4; --pink:#e592ff;
+  --ok:#74f0b4; --okbg:#0f3a2d; --bad:#ff98ac; --badbg:#48182b; --on-accent:#05101f; --ink-on-myelin:#2a1f00;
+  --panel:rgba(9,14,36,.84);
+  --display:'Lalezar','Vazirmatn',Tahoma,sans-serif; --body:'Vazirmatn',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+#net{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:2}
+*{box-sizing:border-box}
+.wrap{max-width:820px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:40px 24px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,12vw,5.5rem);line-height:1.35;margin:0;color:var(--accent)}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-block:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--fg);font-size:.88rem;padding:2px 12px;border-radius:20px;background:var(--soft)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px clamp(12px,3.5vw,28px);margin-block:22px;scroll-margin-top:66px}
+h1{text-shadow:0 0 28px rgba(94,227,255,.55)}
+h2{color:var(--accent)}
+header p{text-shadow:0 0 8px var(--bg),0 0 8px var(--bg)}
+h3{color:var(--pink)!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-block:18px 4px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px;text-align:center}
+.stats b{display:block;direction:ltr;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1.5;color:var(--c)}
+.stats span{display:block;font-size:.8rem;color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:10px 14px;min-width:0}
+.card h4{margin:0;font-size:1.05rem;color:var(--c)}
+.card p{margin:4px 0;font-size:.92rem}
+.card svg{max-width:180px;margin-inline:auto}
+.flow{list-style:none;padding:0;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:0 52px 18px 0}
+.flow li>span{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.flow li::before{content:counter(s,persian);position:absolute;right:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center;box-shadow:0 0 14px var(--accent);z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:17px;top:40px;bottom:-4px;width:2px;background:var(--accent)}
+.org,.org ul{list-style:none;padding:0;margin:0}
+.org ul{margin-inline-start:14px;padding-inline-start:14px;border-inline-start:2px solid var(--line)}
+.org li{padding-top:8px;min-width:0}
+.org span{display:inline-block;border:2px solid var(--c);background:var(--surface);border-radius:12px;padding:2px 12px;font-weight:700}
+.org small{display:block;color:var(--muted);font-size:.82rem;font-weight:400}
+.layers{display:grid;gap:6px;justify-items:center;text-align:center;margin:14px 0}
+.layers div{border:2px solid var(--c);background:var(--surface);border-radius:30px;padding:4px 12px;font-weight:700}
+h2{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.6;margin:0 0 8px;text-wrap:balance}
+h3{font-size:1.1rem;font-weight:800;margin:24px 0 4px;color:var(--accent)}
+p{margin:8px 0} ul,ol{padding-inline-start:22px;margin:8px 0}
+strong{font-weight:800}
+figure{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
+svg{display:block;width:100%;height:auto;direction:rtl;font-family:var(--body)}
+svg text{fill:var(--fg);font-size:15px;text-anchor:middle}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:300px}
+table{border-collapse:collapse;width:100%;min-width:420px;background:var(--surface);font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:right;vertical-align:top}
+th{background:var(--soft)}
+.note{background:var(--soft);border-radius:12px;padding:10px 16px;margin:16px 0}
+button{font-family:inherit;font-size:.95rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;line-height:1.8}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+button[aria-pressed="true"],button.main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.live{min-height:6em;margin:8px 0 0}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.tree>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q p{font-weight:700;margin-top:0}
+.opts{display:grid;gap:8px}
+.opts button{text-align:right}
+.opts button:disabled{cursor:default;color:var(--fg)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.why{font-size:.9rem;color:var(--muted);margin:8px 0 0!important;font-weight:400!important}
+#score{font-weight:800;font-size:1.1rem}
+input[type=search]{width:100%;font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+dl{margin:12px 0}
+dl div{border-bottom:1px solid var(--line);padding:8px 0}
+dt{font-weight:800;color:var(--accent)} dd{margin:0}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:32px}
+a{color:var(--accent)}
+.part{cursor:pointer;stroke:var(--accent);stroke-width:2;fill:var(--soft)}
+.part.on{fill:var(--myelin)}
+.part.on+text{fill:var(--ink-on-myelin)}
+.brain text{pointer-events:none;font-size:14px;font-weight:700}
+.pump text{font-size:21px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<canvas id="net" aria-hidden="true"></canvas>
+<div dir="rtl" lang="fa">
+<header class="wrap">
+  <h1>تنظیم عصبی</h1>
+  <p>زیست‌شناسی ۱۱، فصل ۱. درس، نمودار، آزمون و واژه‌نامه</p>
+  <p>تهیه‌کننده: علیرضا جعفری، دانشگاه فرهنگیان</p>
+</header>
+<nav aria-label="بخش‌ها"><div class="wrap">
+  <a href="#goals">اهداف</a><a href="#neuron">یاخته عصبی</a><a href="#signal">پیام عصبی</a><a href="#synapse">همایه</a><a href="#system">دستگاه عصبی</a><a href="#brain">مغز</a><a href="#spine">نخاع</a><a href="#animals">جانوران</a><a href="#quiz">آزمون</a><a href="#glossary">واژه‌نامه و منابع</a>
+</div></nav>
+
+<main class="wrap">
+<div class="stats" aria-label="فصل در یک نگاه">
+<div style="--c:var(--accent)"><b>-۷۰</b><span>میلی‌ولت، پتانسیل آرامش</span></div>
+<div style="--c:var(--signal)"><b>+۳۰</b><span>میلی‌ولت، قله پتانسیل عمل</span></div>
+<div style="--c:var(--pink)"><b>۱۲</b><span>جفت عصب مغزی</span></div>
+<div style="--c:var(--teal)"><b>۳۱</b><span>جفت عصب نخاعی</span></div>
+</div>
+<section id="goals">
+<h2>اهداف یادگیری</h2>
+<p>پس از مطالعه این صفحه می‌توانید:</p>
+<ul>
+<li>بخش‌های یاخته عصبی و کار هر کدام را توضیح دهید.</li>
+<li>پتانسیل آرامش و پتانسیل عمل را با هم مقایسه کنید.</li>
+<li>انتقال پیام در همایه را به ترتیب بیان کنید.</li>
+<li>بخش‌های دستگاه عصبی مرکزی و محیطی را نام ببرید.</li>
+<li>ساختار عصبی چند گروه از جانوران را مقایسه کنید.</li>
+</ul>
+</section>
+
+<section id="neuron">
+<h2>یاخته‌های بافت عصبی</h2>
+<p>بافت عصبی از <strong>یاخته‌های عصبی (نورون)</strong> و <strong>یاخته‌های پشتیبان (نوروگلیا)</strong> ساخته شده است. نورون تحریک‌پذیر است، پیام عصبی تولید می‌کند، آن را هدایت می‌کند و به یاخته‌های دیگر انتقال می‌دهد.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 700 250" role="img" aria-label="ساختار نورون: دارینه، جسم یاخته‌ای، آسه با غلاف میلین و پایانه آسه">
+  <g stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M590 115 L660 55 M635 76 L675 80 M592 125 L680 135 M590 140 L650 200 M625 175 L618 210"/>
+    <path d="M545 125 L110 125"/>
+    <path d="M110 125 L55 80 M110 125 L45 125 M110 125 L55 175"/>
+  </g>
+  <g fill="var(--accent)"><circle cx="55" cy="80" r="7"/><circle cx="45" cy="125" r="7"/><circle cx="55" cy="175" r="7"/></g>
+  <circle cx="568" cy="125" r="38" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/>
+  <circle cx="568" cy="125" r="13" fill="var(--accent)"/>
+  <g fill="var(--myelin)"><rect x="425" y="107" width="85" height="36" rx="18"/><rect x="320" y="107" width="85" height="36" rx="18"/><rect x="215" y="107" width="85" height="36" rx="18"/><rect x="130" y="107" width="65" height="36" rx="18"/></g>
+  <g stroke="var(--muted)" stroke-width="1" fill="none"><path d="M660 52V38M568 163V212M362 107V62M310 129V190M70 185V205M466 143V200"/></g>
+  <text x="652" y="30">دارینه</text>
+  <text x="550" y="234">جسم یاخته‌ای و هسته</text>
+  <text x="362" y="52">غلاف میلین</text>
+  <text x="300" y="212">گره رانویه</text>
+  <text x="470" y="220">آسه</text>
+  <text x="75" y="228">پایانه آسه</text>
+</svg></div>
+<figcaption>طرح ساده یک نورون</figcaption></figure>
+<ul>
+<li><strong>دارینه (دندریت):</strong> پیام را دریافت و به جسم یاخته‌ای وارد می‌کند.</li>
+<li><strong>جسم یاخته‌ای:</strong> محل قرارگیری هسته و انجام سوخت‌وساز یاخته است و می‌تواند پیام دریافت کند.</li>
+<li><strong>آسه (آکسون):</strong> پیام را از جسم یاخته‌ای تا پایانه خود هدایت می‌کند.</li>
+</ul>
+<h3>انواع نورون</h3>
+<div class="cards">
+<div class="card" style="--c:var(--accent)"><h4>حسی</h4><p>گیرنده‌ها ← دستگاه عصبی مرکزی</p><p>پیام را به مرکز می‌آورد.</p></div>
+<div class="card" style="--c:var(--pink)"><h4>رابط</h4><p>درون مغز و نخاع</p><p>ارتباط بین نورون‌ها را برقرار می‌کند.</p></div>
+<div class="card" style="--c:var(--teal)"><h4>حرکتی</h4><p>دستگاه عصبی مرکزی ← ماهیچه و غده</p><p>فرمان را به اندام‌ها می‌برد.</p></div>
+</div>
+<h3>غلاف میلین و یاخته‌های پشتیبان</h3>
+<p>غلاف میلین از پیچیدن یاخته پشتیبان به دور رشته عصبی ساخته می‌شود و رشته را عایق می‌کند. این غلاف در <strong>گره‌های رانویه</strong> قطع می‌شود. یاخته‌های پشتیبان همچنین داربستی برای استقرار نورون‌ها می‌سازند، از آن‌ها دفاع می‌کنند و در حفظ هم‌ایستایی مایع اطرافشان نقش دارند. در بیماری <strong>ام‌اس (MS)</strong> یاخته‌های پشتیبانِ سازنده میلین در دستگاه عصبی مرکزی از بین می‌روند.</p>
+</section>
+
+<section id="signal">
+<h2>پیام عصبی</h2>
+<p>پیام عصبی بر اثر تغییر مقدار یون‌ها در دو سوی غشای نورون ایجاد می‌شود. در حالت آرامش، اختلاف پتانسیل دو سوی غشا حدود <strong>۷۰- میلی‌ولت</strong> است و به آن <strong>پتانسیل آرامش</strong> می‌گویند. در این حالت سدیم بیرون یاخته و پتاسیم درون یاخته بیشتر است.</p>
+<ul>
+<li><strong>کانال‌های نشتی:</strong> یون‌ها را با انتشار تسهیل‌شده عبور می‌دهند. نفوذپذیری غشا به پتاسیم بیشتر از سدیم است.</li>
+<li><strong>پمپ سدیم–پتاسیم:</strong> با مصرف یک ATP، سه یون سدیم را خارج و دو یون پتاسیم را وارد یاخته می‌کند.</li>
+</ul>
+<figure><div class="scroll">
+<svg class="pump" viewBox="0 0 520 300" role="img" aria-label="پمپ سدیم پتاسیم: سه سدیم خارج و دو پتاسیم وارد می‌شود">
+  <rect x="10" y="115" width="500" height="70" rx="10" fill="var(--soft)"/>
+  <path d="M20 127H500M20 173H500" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 18"/>
+  <rect x="205" y="95" width="110" height="110" rx="38" fill="var(--pink)"/>
+  <text x="260" y="156" style="fill:var(--on-accent);font-weight:800">پمپ</text>
+  <g stroke="var(--signal)" stroke-width="3" fill="none"><path d="M230 95V72M222 81L230 71L238 81"/></g>
+  <g stroke="var(--teal)" stroke-width="3" fill="none"><path d="M290 205V228M282 219L290 229L298 219"/></g>
+  <g fill="var(--signal)"><circle cx="150" cy="55" r="20"/><circle cx="200" cy="40" r="20"/><circle cx="250" cy="40" r="20"/></g>
+  <g fill="var(--teal)"><circle cx="270" cy="258" r="20"/><circle cx="320" cy="258" r="20"/></g>
+  <g style="direction:ltr;font-weight:800"><text x="150" y="60" style="fill:var(--on-accent)">Na⁺</text><text x="200" y="45" style="fill:var(--on-accent)">Na⁺</text><text x="250" y="45" style="fill:var(--on-accent)">Na⁺</text><text x="270" y="263" style="fill:var(--on-accent)">K⁺</text><text x="320" y="263" style="fill:var(--on-accent)">K⁺</text></g>
+  <text x="430" y="40">بیرون یاخته</text><text x="430" y="65" style="fill:var(--signal)">۳ سدیم خارج</text>
+  <text x="100" y="250">درون یاخته</text><text x="420" y="263" style="fill:var(--teal)">۲ پتاسیم وارد</text>
+  <text x="110" y="222" style="fill:var(--myelin);direction:ltr;font-weight:800">ATP → ADP + P</text>
+</svg></div>
+<figcaption>اینفوگرافیک پمپ سدیم–پتاسیم</figcaption></figure>
+<h3>پتانسیل عمل را مرحله‌به‌مرحله ببینید</h3>
+<figure><div class="scroll">
+<svg viewBox="0 0 600 300" role="img" aria-label="نمودار پتانسیل عمل از منفی هفتاد تا مثبت سی میلی‌ولت">
+  <g stroke="var(--line)" stroke-width="1"><path d="M70 60H570M70 120H570M70 220H570"/></g>
+  <path d="M70 20V260H570" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <g style="direction:ltr"><text x="40" y="65">+۳۰</text><text x="40" y="125">۰</text><text x="40" y="225">-۷۰</text></g>
+  <text x="125" y="16">اختلاف پتانسیل (mV)</text><text x="320" y="290">زمان</text>
+  <path id="trace" d="M70 220H190C225 220 235 60 280 60S335 220 380 220H570" fill="none" stroke="var(--signal)" stroke-width="4"/>
+  <circle id="dot" cx="120" cy="220" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>
+</svg></div>
+<div class="chips" id="phases"></div>
+<p class="live" id="phaseText" aria-live="polite"></p>
+</figure>
+<h3>هدایت پیام عصبی</h3>
+<p>پتانسیل عمل نقطه‌به‌نقطه در طول رشته عصبی پیش می‌رود. در رشته‌های میلین‌دار، پتانسیل عمل فقط در گره‌های رانویه ایجاد می‌شود و پیام از گرهی به گره دیگر می‌جهد. این <strong>هدایت جهشی</strong> سریع‌تر از هدایت در رشته بدون میلینِ هم‌قطر است.</p>
+</section>
+
+<section id="synapse">
+<h2>همایه (سیناپس)</h2>
+<p>نورون‌ها با یاخته‌های دیگر ارتباط ویژه‌ای به نام همایه دارند. بین دو یاخته <strong>فضای همایه‌ای</strong> وجود دارد و پیام با مولکول‌هایی به نام <strong>ناقل عصبی</strong> منتقل می‌شود.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 520 330" role="img" aria-label="همایه: ریزکیسه‌ها، ناقل عصبی، فضای همایه‌ای و گیرنده">
+  <path d="M215 10V55C130 65 110 175 160 180H360C410 175 390 65 305 55V10" fill="var(--soft)" stroke="var(--accent)" stroke-width="3"/>
+  <g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><circle cx="220" cy="100" r="19"/><circle cx="300" cy="105" r="19"/><circle cx="260" cy="155" r="19"/></g>
+  <g fill="var(--signal)"><circle cx="213" cy="96" r="4"/><circle cx="227" cy="105" r="4"/><circle cx="295" cy="100" r="4"/><circle cx="307" cy="111" r="4"/><circle cx="253" cy="152" r="4"/><circle cx="267" cy="160" r="4"/><circle cx="235" cy="198" r="4"/><circle cx="258" cy="210" r="4"/><circle cx="282" cy="195" r="4"/><circle cx="305" cy="214" r="4"/></g>
+  <path d="M130 235H390V300H130Z" fill="var(--soft)" stroke="var(--teal)" stroke-width="3"/>
+  <g fill="var(--teal)"><rect x="165" y="224" width="26" height="14" rx="4"/><rect x="245" y="224" width="26" height="14" rx="4"/><rect x="325" y="224" width="26" height="14" rx="4"/></g>
+  <g stroke="var(--muted)" fill="none"><path d="M320 100H420M305 214H420M165 231H110M222 200H110"/></g>
+  <text x="462" y="104">ریزکیسه</text><text x="462" y="219">ناقل عصبی</text><text x="58" y="236">گیرنده</text><text x="58" y="196">فضای همایه‌ای</text>
+  <text x="400" y="35">یاخته پیش‌همایه‌ای</text><text x="260" y="325">یاخته پس‌همایه‌ای</text>
+</svg></div>
+<figcaption>انتقال پیام از یک نورون به یاخته بعدی</figcaption></figure>
+<ol class="flow">
+<li><span>پیام عصبی به پایانه آسه می‌رسد.</span></li>
+<li><span>ریزکیسه‌ها با برون‌رانی، ناقل عصبی را در فضای همایه‌ای آزاد می‌کنند.</span></li>
+<li><span>ناقل به گیرنده خود در غشای یاخته پس‌همایه‌ای متصل می‌شود.</span></li>
+<li><span>نفوذپذیری غشا به یون‌ها تغییر می‌کند و یاخته پس‌همایه‌ای تحریک یا مهار می‌شود.</span></li>
+<li><span>ناقل باقی‌مانده با جذب دوباره یا تجزیه آنزیمی از فضای همایه‌ای پاک می‌شود.</span></li>
+</ol>
+</section>
+
+<section id="system">
+<h2>ساختار دستگاه عصبی</h2>
+<ul class="org">
+<li style="--c:var(--fg)"><span>دستگاه عصبی</span>
+ <ul>
+ <li style="--c:var(--accent)"><span>مرکزی</span><small>مرکز نظارت بر بدن و تفسیر اطلاعات</small>
+  <ul><li><span>مغز</span></li><li><span>نخاع</span></li></ul></li>
+ <li style="--c:var(--pink)"><span>محیطی</span><small>۱۲ جفت عصب مغزی و ۳۱ جفت عصب نخاعی</small>
+  <ul>
+  <li><span>بخش حسی</span><small>پیام‌ها را به دستگاه مرکزی می‌آورد</small></li>
+  <li style="--c:var(--teal)"><span>بخش حرکتی</span>
+   <ul>
+   <li><span>پیکری</span><small>ماهیچه‌های اسکلتی، ارادی یا انعکاسی</small></li>
+   <li style="--c:var(--signal)"><span>خودمختار</span><small>ماهیچه صاف، ماهیچه قلب و غده‌ها، ناآگاهانه</small>
+    <ul><li><span>هم‌حس (سمپاتیک)</span></li><li><span>پادهم‌حس (پاراسمپاتیک)</span></li></ul></li>
+   </ul></li>
+  </ul></li>
+ </ul></li>
+</ul>
+<h3>هم‌حس در برابر پادهم‌حس</h3>
+<div class="cards">
+<div class="card" style="--c:var(--signal)"><h4>هم‌حس: حالت هیجان</h4><p>▲ ضربان قلب</p><p>▲ فشار خون</p><p>▲ تنفس</p><p>▲ خون‌رسانی به ماهیچه‌های اسکلتی</p></div>
+<div class="card" style="--c:var(--teal)"><h4>پادهم‌حس: حالت آرامش</h4><p>▼ ضربان قلب</p><p>▼ فشار خون</p><p>▲ فعالیت گوارش</p></div>
+</div>
+<h3>محافظت از مغز و نخاع</h3>
+<div class="layers" aria-label="لایه‌های محافظ از بیرون به درون">
+<div style="--c:var(--muted);width:100%">استخوان جمجمه و ستون مهره</div>
+<div style="--c:var(--signal);width:88%">سه پرده مننژ</div>
+<div style="--c:var(--accent);width:76%">مایع مغزی–نخاعی</div>
+<div style="--c:var(--pink);width:64%">مغز و نخاع</div>
+</div>
+<p>استخوان‌های جمجمه و ستون مهره‌ها، <strong>سه پرده مننژ</strong>، <strong>مایع مغزی–نخاعی</strong> (ضربه‌گیر) و <strong>سد خونی–مغزی</strong> از دستگاه عصبی مرکزی محافظت می‌کنند. مغز و نخاع ماده خاکستری (بیشتر جسم یاخته‌ای و رشته بدون میلین) و ماده سفید (رشته‌های میلین‌دار) دارند.</p>
+</section>
+
+<section id="brain">
+<h2>مغز</h2>
+<p>روی هر بخش بزنید تا کار آن را ببینید.</p>
+<figure><div class="scroll">
+<svg class="brain" viewBox="0 0 520 360" role="group" aria-label="طرح ساده بخش‌های مغز">
+  <path class="part" data-k="0" d="M60 200C25 110 120 25 260 28S495 105 460 200C440 235 385 215 350 190C300 155 215 155 170 190C130 222 78 235 60 200Z"/><text x="260" y="85">مخ</text>
+  <ellipse class="part" data-k="1" cx="285" cy="193" rx="58" ry="25"/><text x="285" y="198">تالاموس</text>
+  <ellipse class="part" data-k="2" cx="195" cy="226" rx="60" ry="22"/><text x="195" y="231">هیپوتالاموس</text>
+  <rect class="part" data-k="3" x="245" y="224" width="100" height="34" rx="10"/><text x="295" y="246">مغز میانی</text>
+  <rect class="part" data-k="4" x="228" y="262" width="105" height="38" rx="18"/><text x="280" y="286">پل مغزی</text>
+  <rect class="part" data-k="5" x="248" y="304" width="90" height="42" rx="12"/><text x="293" y="330">بصل‌النخاع</text>
+  <ellipse class="part" data-k="6" cx="415" cy="273" rx="65" ry="45"/><text x="415" y="278">مخچه</text>
+</svg></div>
+<div class="chips" id="brainBtns"></div>
+<p class="live" id="brainText" aria-live="polite"></p>
+<figcaption>طرح نمادین؛ اندازه و جای دقیق بخش‌ها را از شکل کتاب ببینید.</figcaption></figure>
+<h3>نیمکره‌ها و قشر مخ</h3>
+<p>دو نیمکره مخ با رشته‌هایی مانند <strong>جسم پینه‌ای</strong> و <strong>رابط سه‌گوش</strong> به هم متصل‌اند. قشر مخ بخش‌های حسی، حرکتی و ارتباطی دارد. هر نیمکره چهار لوب دارد: پیشانی، آهیانه، گیجگاهی و پس‌سری.</p>
+<h3>سامانه کناره‌ای (لیمبیک)</h3>
+<p>این سامانه با قشر مخ، تالاموس و هیپوتالاموس ارتباط دارد و در احساسات مانند ترس، خشم و لذت نقش دارد. <strong>اسبک مغز (هیپوکامپ)</strong> از اجزای آن است و در تشکیل حافظه و تبدیل حافظه کوتاه‌مدت به بلندمدت نقش دارد.</p>
+<h3>اعتیاد</h3>
+<p>اعتیاد وابستگی همیشگی به مصرف یک ماده یا انجام یک رفتار است. مواد اعتیادآور بر سامانه کناره‌ای اثر می‌گذارند و آزاد شدن ناقل‌هایی مانند <strong>دوپامین</strong> را زیاد می‌کنند. با تکرار مصرف، توانایی قضاوت و تصمیم‌گیری قشر مخ نیز آسیب می‌بیند.</p>
+</section>
+
+<section id="spine">
+<h2>نخاع و انعکاس</h2>
+<p>نخاع درون ستون مهره‌ها از بصل‌النخاع تا دومین مهره کمر کشیده شده است. مغز را به دستگاه عصبی محیطی وصل می‌کند و مرکز برخی انعکاس‌هاست. هر عصب نخاعی دو ریشه دارد: <strong>ریشه پشتی</strong> حسی و <strong>ریشه شکمی</strong> حرکتی.</p>
+<div class="note"><strong>مسیر انعکاس عقب‌کشیدن دست</strong>
+<ol class="flow">
+<li><span>گیرنده درد در پوست تحریک می‌شود.</span></li>
+<li><span>نورون حسی پیام را به نخاع می‌برد.</span></li>
+<li><span>نورون‌های رابط در نخاع پیام را به نورون‌های حرکتی می‌رسانند یا آن‌ها را مهار می‌کنند.</span></li>
+<li><span>ماهیچه دوسر بازو منقبض می‌شود، سه‌سر در حال استراحت می‌ماند و دست عقب کشیده می‌شود.</span></li>
+</ol></div>
+</section>
+
+<section id="animals">
+<h2>دستگاه عصبی جانوران</h2>
+<div class="cards">
+<div class="card" style="--c:var(--accent)"><h4>هیدر</h4>
+<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M20 25L60 15L100 30L140 18M20 25L40 60L60 15L85 62L100 30L125 65L140 18M40 60L85 62L125 65M40 60L25 95L70 92L85 62L115 96L125 65L145 92M70 92L115 96" fill="none" stroke="var(--c)" stroke-width="1.5"/><path d="M20 25h0M60 15h0M100 30h0M140 18h0M40 60h0M85 62h0M125 65h0M25 95h0M70 92h0M115 96h0M145 92h0" stroke="var(--c)" stroke-width="8" stroke-linecap="round"/></svg>
+<p>شبکه عصبی پراکنده در دیواره بدن</p></div>
+<div class="card" style="--c:var(--pink)"><h4>پلاناریا</h4>
+<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M35 45L20 58L35 70M35 45C70 35 110 40 148 55M35 70C70 80 110 75 148 60M35 45V70M60 41V74M85 40V75M110 43V72M132 49V66" fill="none" stroke="var(--c)" stroke-width="2"/><g fill="var(--c)"><circle cx="35" cy="45" r="9"/><circle cx="35" cy="70" r="9"/></g></svg>
+<p>دو گره عصبی در سر (مغز) و دو طناب عصبی نردبان‌مانند</p></div>
+<div class="card" style="--c:var(--signal)"><h4>حشرات</h4>
+<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M30 35L45 75H145M70 75V55M70 75V95M95 75V55M95 75V95M120 75V55M120 75V95" fill="none" stroke="var(--c)" stroke-width="2"/><g fill="var(--c)"><circle cx="28" cy="32" r="14"/><circle cx="45" cy="75" r="7"/><circle cx="70" cy="75" r="7"/><circle cx="95" cy="75" r="7"/><circle cx="120" cy="75" r="7"/><circle cx="145" cy="75" r="7"/></g></svg>
+<p>مغز از چند گره جوش‌خورده و یک طناب عصبی شکمی گره‌دار</p></div>
+<div class="card" style="--c:var(--teal)"><h4>مهره‌داران</h4>
+<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M40 35H148" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/><path d="M60 35L52 75M80 35L74 85M100 35L96 85M120 35L118 75M138 35L140 65" fill="none" stroke="var(--c)" stroke-width="1.5"/><ellipse cx="32" cy="35" rx="22" ry="17" fill="var(--c)"/></svg>
+<p>طناب عصبی پشتی، مغز درون اسکلت و دستگاه عصبی محیطی</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>آزمون</h2>
+<p>۱۰ پرسش چهارگزینه‌ای. پاسخ و توضیح بلافاصله نمایش داده می‌شود.</p>
+<div id="qs"></div>
+<p id="score" aria-live="polite"></p>
+<button class="main" id="again" type="button">شروع دوباره آزمون</button>
+</section>
+
+<section id="glossary">
+<h2>واژه‌نامه</h2>
+<label for="find">جست‌وجوی واژه</label>
+<input type="search" id="find">
+<dl id="terms"></dl>
+<p id="none" hidden>واژه‌ای پیدا نشد. بخشی از نام آن را بنویسید.</p>
+<h2>منابع</h2>
+<ul>
+<li>زیست‌شناسی (۲)، پایه یازدهم رشته علوم تجربی، فصل ۱: تنظیم عصبی. سازمان پژوهش و برنامه‌ریزی آموزشی. <a href="https://chap.sch.ir">chap.sch.ir</a></li>
+</ul>
+<p>متن این صفحه خلاصه‌ای به زبان ساده است و شکل‌ها طرح‌های ساده‌شده‌اند.</p>
+</section>
+</main>
+<footer class="wrap">پروژه درس زیست‌شناسی · علیرضا جعفری</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), fa=n=>n.toLocaleString('fa-IR');
+function chips(box,names,pick){
+  names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>pick(i);box.append(b)});
+}
+const press=(box,i)=>[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+
+const phases=[
+ ['آرامش',0.07,'اختلاف پتانسیل حدود ۷۰- میلی‌ولت است. کانال‌های دریچه‌دار سدیمی و پتاسیمی بسته‌اند. کانال‌های نشتی و پمپ سدیم–پتاسیم فعال‌اند.'],
+ ['بالا رفتن',0.35,'غشا تحریک می‌شود و کانال‌های دریچه‌دار سدیمی باز می‌شوند. سدیم وارد یاخته می‌شود و درون یاخته مثبت‌تر می‌شود.'],
+ ['قله',0,'اختلاف پتانسیل به حدود ۳۰+ میلی‌ولت می‌رسد. کانال‌های دریچه‌دار سدیمی بسته و کانال‌های دریچه‌دار پتاسیمی باز می‌شوند.'],
+ ['پایین آمدن',0,'پتاسیم از یاخته خارج می‌شود و پتانسیل غشا به ۷۰- میلی‌ولت برمی‌گردد. سپس این کانال‌ها بسته می‌شوند.'],
+ ['پس از پتانسیل عمل',0,'فعالیت بیشتر پمپ سدیم–پتاسیم، غلظت یون‌ها در دو سوی غشا را به حالت آرامش برمی‌گرداند.']
+];
+const spots=[[120,220],[234,142],[280,60],[326,142],[470,220]];
+function phase(i){press($('#phases'),i);$('#dot').setAttribute('cx',spots[i][0]);$('#dot').setAttribute('cy',spots[i][1]);$('#phaseText').textContent=phases[i][2]}
+chips($('#phases'),phases.map(p=>p[0]),phase);phase(0);
+
+const brain=[
+ ['مخ','بزرگ‌ترین بخش مغز. جایگاه یادگیری، تفکر، عملکرد هوشمندانه و پردازش نهایی اطلاعات حسی است.'],
+ ['تالاموس','محل پردازش اولیه و تقویت اطلاعات حسی. بیشتر پیام‌های حسی از آن به قشر مخ می‌روند.'],
+ ['هیپوتالاموس','دمای بدن، ضربان قلب، فشار خون، تشنگی، گرسنگی و خواب را تنظیم می‌کند.'],
+ ['مغز میانی','بخشی از ساقه مغز که در شنوایی، بینایی و حرکت نقش دارد.'],
+ ['پل مغزی','بخشی از ساقه مغز که در تنظیم تنفس و ترشح بزاق و اشک نقش دارد.'],
+ ['بصل‌النخاع','تنفس، فشار خون و ضربان قلب را تنظیم می‌کند و مرکز انعکاس‌هایی مانند عطسه، سرفه و بلع است.'],
+ ['مخچه','وضعیت بدن و تعادل را تنظیم می‌کند و فعالیت ماهیچه‌ها را هماهنگ می‌سازد.']
+];
+const parts=document.querySelectorAll('.part');
+function part(i){press($('#brainBtns'),i);parts.forEach((p,j)=>p.classList.toggle('on',i===j));$('#brainText').textContent=brain[i][0]+': '+brain[i][1]}
+chips($('#brainBtns'),brain.map(b=>b[0]),part);parts.forEach((p,i)=>p.onclick=()=>part(i));part(0);
+
+/* question, options, correct index, explanation */
+const quiz=[
+ ['کدام بخش نورون پیام را از جسم یاخته‌ای دور می‌کند؟',['دارینه','آسه','هسته','گیرنده'],1,'آسه پیام را از جسم یاخته‌ای تا پایانه خود هدایت می‌کند.'],
+ ['اختلاف پتانسیل غشا در حالت آرامش حدود چند میلی‌ولت است؟',['۷۰-','۳۰+','صفر','۷۰+'],0,'در حالت آرامش درون یاخته نسبت به بیرون حدود ۷۰- میلی‌ولت است.'],
+ ['پمپ سدیم–پتاسیم با مصرف یک ATP چه می‌کند؟',['۲ سدیم خارج و ۳ پتاسیم وارد','۳ سدیم وارد و ۲ پتاسیم خارج','۳ سدیم خارج و ۲ پتاسیم وارد','۲ سدیم وارد و ۳ پتاسیم خارج'],2,'سه سدیم خارج و دو پتاسیم وارد می‌شود.'],
+ ['در بخش بالارو پتانسیل عمل کدام رخ می‌دهد؟',['خروج پتاسیم از کانال دریچه‌دار','ورود سدیم از کانال دریچه‌دار','توقف همه کانال‌های نشتی','ورود پتاسیم از کانال دریچه‌دار'],1,'باز شدن کانال‌های دریچه‌دار سدیمی باعث ورود سدیم می‌شود.'],
+ ['هدایت جهشی در کدام رشته دیده می‌شود؟',['بدون میلین','فقط دارینه کوتاه','هر رشته‌ای','میلین‌دار'],3,'در رشته میلین‌دار پتانسیل عمل در گره‌های رانویه ایجاد می‌شود.'],
+ ['ناقل عصبی چگونه از یاخته پیش‌همایه‌ای آزاد می‌شود؟',['برون‌رانی','انتشار ساده','اسمز','درون‌بری'],0,'ریزکیسه‌ها با غشا ادغام می‌شوند و ناقل با برون‌رانی آزاد می‌شود.'],
+ ['تنظیم تعادل بدن بیشتر بر عهده کدام بخش است؟',['تالاموس','مخچه','اسبک مغز','جسم پینه‌ای'],1,'مخچه وضعیت بدن و تعادل را تنظیم می‌کند.'],
+ ['کدام در تبدیل حافظه کوتاه‌مدت به بلندمدت نقش دارد؟',['پل مغزی','بصل‌النخاع','اسبک مغز','مغز میانی'],2,'اسبک مغز (هیپوکامپ) در تشکیل حافظه نقش دارد.'],
+ ['غلبه بخش هم‌حس (سمپاتیک) چه اثری دارد؟',['کاهش ضربان قلب','افزایش فعالیت گوارش','کاهش فشار خون','افزایش ضربان قلب و تنفس'],3,'بخش هم‌حس بدن را برای شرایط هیجان آماده می‌کند.'],
+ ['ساده‌ترین ساختار عصبی در کدام جانور دیده می‌شود؟',['هیدر','پلاناریا','ملخ','ماهی'],0,'هیدر شبکه عصبی دارد.']
+];
+function build(){
+  const box=$('#qs');box.innerHTML='';let done=0,right=0;
+  $('#score').textContent='پاسخ‌داده‌شده: ۰ از '+fa(quiz.length);
+  quiz.forEach(([q,opts,c,why],n)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${fa(n+1)}. ${q}</p><div class="opts"></div><p class="why" hidden></p>`;
+    const o=d.querySelector('.opts');
+    opts.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{
+        [...o.children].forEach(x=>x.disabled=true);
+        o.children[c].classList.add('ok');o.children[c].textContent='✓ '+opts[c];
+        if(i!==c){b.classList.add('bad');b.textContent='✗ '+t}else right++;
+        done++;
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=(i===c?'درست. ':'نادرست. ')+why;
+        $('#score').textContent=done<quiz.length?`پاسخ‌داده‌شده: ${fa(done)} از ${fa(quiz.length)}`:`نمره شما: ${fa(right)} از ${fa(quiz.length)}`;
+      };
+      o.append(b)});
+    box.append(d);
+  });
+}
+$('#again').onclick=()=>{build();$('#quiz').scrollIntoView()};build();
+
+const terms=[
+ ['نورون (یاخته عصبی)','یاخته‌ای که پیام عصبی تولید، هدایت و منتقل می‌کند.'],
+ ['نوروگلیا (یاخته پشتیبان)','یاخته‌ای که از نورون‌ها پشتیبانی و دفاع می‌کند.'],
+ ['دارینه (دندریت)','رشته‌ای که پیام را به جسم یاخته‌ای وارد می‌کند.'],
+ ['آسه (آکسون)','رشته‌ای که پیام را از جسم یاخته‌ای تا پایانه خود می‌برد.'],
+ ['غلاف میلین','پوشش عایق اطراف بعضی رشته‌های عصبی.'],
+ ['گره رانویه','محل قطع شدن غلاف میلین.'],
+ ['پتانسیل آرامش','اختلاف پتانسیل دو سوی غشای نورون در حالت غیرفعال.'],
+ ['پتانسیل عمل','تغییر ناگهانی و کوتاه اختلاف پتانسیل دو سوی غشا.'],
+ ['همایه (سیناپس)','محل ارتباط ویژه نورون با یاخته دیگر.'],
+ ['ناقل عصبی','ماده‌ای که پیام را در همایه منتقل می‌کند.'],
+ ['مننژ','پرده‌های سه‌گانه محافظ مغز و نخاع.'],
+ ['سد خونی–مغزی','مانعی که از ورود بسیاری از مواد و میکروب‌ها از خون به مغز جلوگیری می‌کند.'],
+ ['انعکاس','پاسخ سریع و غیرارادی به محرک.'],
+ ['اسبک مغز (هیپوکامپ)','بخشی از سامانه کناره‌ای که در حافظه نقش دارد.']
+];
+function list(){
+  const k=$('#find').value.trim(), hit=terms.filter(t=>t[0].includes(k));
+  $('#terms').innerHTML=hit.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('');
+  $('#none').hidden=hit.length>0;
+}
+$('#find').oninput=list;list();
+
+/* background: scattered neurons, ganglia and fibres, with a few travelling signals */
+(()=>{
+  const cv=$('#net'),x=cv.getContext('2d'),base=document.createElement('canvas'),b=base.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hues=['94,227,255','229,146,255','80,238,180'];
+  let W,H,fibres=[],seed;
+  const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function glow(px,py,r,c,a){const g=b.createRadialGradient(px,py,0,px,py,r*4);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.25,`rgba(${c},${a*.45})`);g.addColorStop(1,`rgba(${c},0)`);b.fillStyle=g;b.beginPath();b.arc(px,py,r*4,0,7);b.fill()}
+  function branch(px,py,ang,len,w,c){
+    if(w<.35)return;
+    const nx=px+Math.cos(ang)*len,ny=py+Math.sin(ang)*len,bend=(rnd()-.5)*len*.6;
+    b.strokeStyle=`rgba(${c},${.1+w*.09})`;b.lineWidth=w;b.beginPath();b.moveTo(px,py);
+    b.quadraticCurveTo((px+nx)/2-Math.sin(ang)*bend,(py+ny)/2+Math.cos(ang)*bend,nx,ny);b.stroke();
+    branch(nx,ny,ang-.25-rnd()*.5,len*.74,w*.62,c);branch(nx,ny,ang+.25+rnd()*.5,len*.74,w*.62,c);
+  }
+  function draw(){
+    W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(devicePixelRatio||1,2);
+    [cv,base].forEach(e=>{e.width=W*d;e.height=H*d});x.setTransform(d,0,0,d,0,0);b.setTransform(d,0,0,d,0,0);
+    seed=20261201;fibres=[];b.lineCap='round';
+    const cols=Math.max(2,Math.round(W/260)),rows=Math.max(3,Math.round(H/260)),nodes=[];
+    for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)nodes.push({x:(k+.15+rnd()*.7)*W/cols,y:(r+.15+rnd()*.7)*H/rows,c:hues[(r+k)%3],g:(r*cols+k)%4===1});
+    nodes.forEach((n,i)=>{
+      [i+1,i+cols].forEach(j=>{const m=nodes[j];if(!m||(j===i+1&&j%cols===0))return;
+        const f=[n.x,n.y,(n.x+m.x)/2+(rnd()-.5)*180,(n.y+m.y)/2+(rnd()-.5)*180,m.x,m.y,n.c];fibres.push(f);
+        b.strokeStyle=`rgba(${n.c},.22)`;b.lineWidth=1;b.beginPath();b.moveTo(f[0],f[1]);b.quadraticCurveTo(f[2],f[3],f[4],f[5]);b.stroke()});
+    });
+    nodes.forEach(n=>{
+      if(n.g){ /* ganglion: cluster of cell bodies */
+        const pts=Array.from({length:9},()=>[n.x+(rnd()-.5)*56,n.y+(rnd()-.5)*44]);
+        b.strokeStyle=`rgba(${n.c},.28)`;b.lineWidth=.8;
+        pts.forEach(p=>{b.beginPath();b.moveTo(n.x,n.y);b.lineTo(p[0],p[1]);b.stroke()});
+        glow(n.x,n.y,12,n.c,.22);pts.forEach(p=>glow(p[0],p[1],2.5+rnd()*2,n.c,.75));
+      }else{
+        const k=4+Math.floor(rnd()*3),a0=rnd()*6;
+        for(let i=0;i<k;i++)branch(n.x,n.y,a0+i*6.283/k,18+rnd()*20,2.4,n.c);
+        glow(n.x,n.y,5,n.c,.85);
+      }
+    });
+  }
+  function frame(t){
+    x.clearRect(0,0,W,H);x.drawImage(base,0,0,W,H);
+    if(!still)for(let i=0;i<Math.min(8,fibres.length);i++){
+      const f=fibres[i],u=(t/3200+i*.37)%1,v=1-u;
+      const px=v*v*f[0]+2*v*u*f[2]+u*u*f[4],py=v*v*f[1]+2*v*u*f[3]+u*u*f[5];
+      x.fillStyle=`rgba(${f[6]},.2)`;x.beginPath();x.arc(px,py,7,0,7);x.fill();
+      x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(px,py,2,0,7);x.fill();
+    }
+    if(!still)requestAnimationFrame(frame);
+  }
+  draw();frame(0);
+  addEventListener('resize',()=>{if(cv.clientWidth!==W||Math.abs(cv.clientHeight-H)>120){draw();if(still)frame(0)}});
+})();
+</script>
+
+</body></html>
